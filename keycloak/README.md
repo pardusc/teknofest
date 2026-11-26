@@ -14,17 +14,17 @@ environment.
 From the repository root:
 
 ```bash
-podman volume create keycloak-data
-podman pull quay.io/keycloak/keycloak:26.8.2
+docker volume create keycloak-data
+docker pull quay.io/keycloak/keycloak:26.8.2
 
 cp deploy/.env.example deploy/.env
 # Set a real KC_BOOTSTRAP_ADMIN_PASSWORD in deploy/.env first.
 
-podman run --name keycloak -d \
+docker run --name keycloak -d \
   -p 127.0.0.1:8080:8080 \
   --env-file deploy/.env \
   -v keycloak-data:/opt/keycloak/data \
-  -v "$PWD/keycloak/realm-teknofest.json:/opt/keycloak/data/import/realm-teknofest.json:ro,Z" \
+  -v "$PWD/keycloak/realm-teknofest.json:/opt/keycloak/data/import/realm-teknofest.json:ro" \
   quay.io/keycloak/keycloak:26.8.2 \
   start-dev --import-realm
 ```
@@ -40,7 +40,7 @@ base URL of the Django app (scheme + host + port).
 Follow the startup log, especially the first import:
 
 ```bash
-podman logs -f keycloak
+docker logs -f keycloak
 ```
 
 ## Endpoints
@@ -101,11 +101,11 @@ JSON and restarting the container is therefore not enough: the old realm stays
 in the volume. To apply changes, delete the volume and start fresh:
 
 ```bash
-podman rm -f keycloak
-podman volume rm keycloak-data
+docker rm -f keycloak
+docker volume rm keycloak-data
 ```
 
-Then re-run the `podman volume create` / `podman run` commands above.
+Then re-run the `docker volume create` / `docker run` commands above.
 
 This destroys all state in the development realm (sessions, users created by
 hand, etc.). Alternatively, import the file manually from the admin console via
@@ -115,7 +115,7 @@ reproducible path.
 ## Stop and clean up
 
 ```bash
-podman stop keycloak
-podman rm keycloak
-podman volume rm keycloak-data   # optional: also removes imported realm data
+docker stop keycloak
+docker rm keycloak
+docker volume rm keycloak-data   # optional: also removes imported realm data
 ```

@@ -167,7 +167,7 @@ Keycloak is an external service in this layout. Install it with its own
 database and TLS, for example:
 
 ```bash
-podman run -d --name keycloak \
+docker run -d --name keycloak \
   -p 127.0.0.1:8080:8080 \
   -e KC_DB=postgres \
   -e KC_DB_URL=jdbc:postgresql://db-host:5432/keycloak \

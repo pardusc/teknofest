@@ -60,7 +60,7 @@ Run everything from the repository root with the virtualenv active.
    password, and start the container with
    `quay.io/keycloak/keycloak:26.8.2 start-dev --import-realm` on
    `127.0.0.1:8080`. Wait until the realm import appears in
-   `podman logs -f keycloak`.
+   `docker logs -f keycloak`.
 
 2. **Install dependencies.** `mozilla-django-oidc==5.0.2` is already listed in
    `requirements.txt`:
