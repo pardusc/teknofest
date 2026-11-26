@@ -43,13 +43,15 @@ class ProfileForm(forms.ModelForm):
             ),
         }
 
-    def __init__(self, *args, **kwargs):
+    def __init__(self, *args, require_fields=True, **kwargs):
         super().__init__(*args, **kwargs)
         for field in Profile.REQUIRED_FIELDS:
-            self.fields[field].required = True
+            self.fields[field].required = require_fields
 
     def clean_phone(self):
         phone = self.cleaned_data["phone"].strip()
+        if not phone:
+            return phone
         normalized = re.sub(r"[\s\-()]", "", phone)
         if not re.fullmatch(r"\+?\d{10,15}", normalized):
             raise ValidationError(_("Enter a valid phone number."))

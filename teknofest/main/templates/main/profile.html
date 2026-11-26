@@ -9,11 +9,19 @@
     <div>
       <span class="eyebrow">{% translate "Account area" %}</span>
       <h1>{% translate "My profile" %}</h1>
-      <p>{% translate "Keep your contact and education information up to date. Required fields are marked with an asterisk." %}</p>
+      {% if is_jury_member %}
+        <p>{% translate "Keep your contact information up to date. All fields are optional for jury accounts." %}</p>
+      {% else %}
+        <p>{% translate "Keep your contact and education information up to date. Required fields are marked with an asterisk." %}</p>
+      {% endif %}
     </div>
   </div>
 
-  {% if not profile.is_complete %}
+  {% if is_jury_member %}
+    <div class="alert site-alert mb-3" role="status">
+      {% translate "This information is optional for jury accounts. You can fill it in at any time." %}
+    </div>
+  {% elif not profile.is_complete %}
     <div class="alert site-alert mb-3" role="status">
       {% translate "Complete the required fields below to continue using the site." %}
     </div>
@@ -35,13 +43,15 @@
             </div>
           </div>
 
-          <div class="mt-4">
-            <div class="d-flex justify-content-between small mb-2">
-              <span class="fg-secondary">{% translate "Profile completeness" %}</span>
-              <span>{% if profile.is_complete %}<span class="chip chip-success">{% translate "Profile complete" %}</span>{% else %}<span class="chip chip-warning">{% translate "Missing information" %}</span>{% endif %}</span>
+          {% if not is_jury_member %}
+            <div class="mt-4">
+              <div class="d-flex justify-content-between small mb-2">
+                <span class="fg-secondary">{% translate "Profile completeness" %}</span>
+                <span>{% if profile.is_complete %}<span class="chip chip-success">{% translate "Profile complete" %}</span>{% else %}<span class="chip chip-warning">{% translate "Missing information" %}</span>{% endif %}</span>
+              </div>
+              <div class="completeness"><span style="width: {% if profile.is_complete %}100{% else %}60{% endif %}%"></span></div>
             </div>
-            <div class="completeness"><span style="width: {% if profile.is_complete %}100{% else %}60{% endif %}%"></span></div>
-          </div>
+          {% endif %}
         </div>
       </section>
     </div>
@@ -54,23 +64,23 @@
           {% if form.non_field_errors %}<div class="alert alert-danger" role="alert">{{ form.non_field_errors }}</div>{% endif %}
           <div class="row g-3">
             <div class="md:col-6">
-              <label class="form-label" for="{{ form.phone.id_for_label }}">{% translate "Phone" %}<span class="required">*</span></label>
+              <label class="form-label" for="{{ form.phone.id_for_label }}">{% translate "Phone" %}{% if not is_jury_member %}<span class="required">*</span>{% endif %}</label>
               {{ form.phone }}
               {% if form.phone.errors %}<div class="invalid-feedback">{{ form.phone.errors|join:", " }}</div>{% endif %}
               <div class="form-text">{% translate "Example: +90 555 111 22 33" %}</div>
             </div>
             <div class="md:col-6">
-              <label class="form-label" for="{{ form.city.id_for_label }}">{% translate "City" %}<span class="required">*</span></label>
+              <label class="form-label" for="{{ form.city.id_for_label }}">{% translate "City" %}{% if not is_jury_member %}<span class="required">*</span>{% endif %}</label>
               {{ form.city }}
               {% if form.city.errors %}<div class="invalid-feedback">{{ form.city.errors|join:", " }}</div>{% endif %}
             </div>
             <div class="md:col-6">
-              <label class="form-label" for="{{ form.institution.id_for_label }}">{% translate "School / institution" %}<span class="required">*</span></label>
+              <label class="form-label" for="{{ form.institution.id_for_label }}">{% translate "School / institution" %}{% if not is_jury_member %}<span class="required">*</span>{% endif %}</label>
               {{ form.institution }}
               {% if form.institution.errors %}<div class="invalid-feedback">{{ form.institution.errors|join:", " }}</div>{% endif %}
             </div>
             <div class="md:col-6">
-              <label class="form-label" for="{{ form.education_level.id_for_label }}">{% translate "Education level" %}<span class="required">*</span></label>
+              <label class="form-label" for="{{ form.education_level.id_for_label }}">{% translate "Education level" %}{% if not is_jury_member %}<span class="required">*</span>{% endif %}</label>
               {{ form.education_level }}
               {% if form.education_level.errors %}<div class="invalid-feedback">{{ form.education_level.errors|join:", " }}</div>{% endif %}
             </div>

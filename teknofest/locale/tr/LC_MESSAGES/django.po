@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Pardus Teknofest\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-15 15:52+0300\n"
+"POT-Creation-Date: 2026-11-26 23:09+0300\n"
 "PO-Revision-Date: 2026-11-15 04:00+0300\n"
 "Last-Translator: Pardus Teknofest <no-reply@example.com>\n"
 "Language-Team: Turkish\n"
@@ -15,122 +15,122 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n > 1);\n"
 
-#: main/admin.py:34
+#: main/admin.py:35
 msgid "Pardus Teknofest Administration"
 msgstr "Pardus Teknofest Yönetimi"
 
-#: main/admin.py:36
+#: main/admin.py:37
 msgid "Administration"
 msgstr "Yönetim"
 
-#: main/admin.py:122 main/tests.py:1019
+#: main/admin.py:123 main/tests.py:1057
 msgid "Add at least one active field to the form."
 msgstr "Forma en az bir etkin alan ekleyin."
 
-#: main/admin.py:129 main/tests.py:1138
+#: main/admin.py:130 main/tests.py:1176
 #, python-format
 msgid "Add a required title field (key: %(key)s)."
 msgstr "Zorunlu bir başlık alanı ekleyin (anahtar: %(key)s)."
 
-#: main/admin.py:197 main/admin.py:202
+#: main/admin.py:198 main/admin.py:203
 #: main/templates/main/application_form.html:18
 msgid "Preview"
 msgstr "Önizleme"
 
-#: main/admin.py:229
+#: main/admin.py:230
 msgid "Mark selected forms as open"
 msgstr "Seçili formları açık olarak işaretle"
 
-#: main/admin.py:236
+#: main/admin.py:237
 #, python-format
 msgid "%(count)s form(s) marked as open."
 msgstr "%(count)s form açık olarak işaretlendi."
 
-#: main/admin.py:239
+#: main/admin.py:240
 msgid "Put selected forms in review"
 msgstr "Seçili formları incelemeye al"
 
-#: main/admin.py:247
+#: main/admin.py:248
 #, python-format
 msgid "%(changed)s form(s) put in review; %(synced)s application(s) synced."
 msgstr "%(changed)s form incelemeye alındı; %(synced)s başvuru güncellendi."
 
-#: main/admin.py:252
+#: main/admin.py:253
 msgid "Close selected forms"
 msgstr "Seçili formları kapat"
 
-#: main/admin.py:259
+#: main/admin.py:260
 #, python-format
 msgid "%(count)s form(s) closed."
 msgstr "%(count)s form kapatıldı."
 
-#: main/admin.py:361
+#: main/admin.py:384
 #, python-format
 msgid "%(count)s application(s) updated to %(status)s."
 msgstr "%(count)s başvuru %(status)s durumuna güncellendi."
 
-#: main/admin.py:365
+#: main/admin.py:388
 msgid "Start review"
 msgstr "İncelemeyi başlat"
 
-#: main/admin.py:369
+#: main/admin.py:392
 msgid "Mark evaluated"
 msgstr "Değerlendirildi olarak işaretle"
 
-#: main/admin.py:373
+#: main/admin.py:396
 msgid "Reopen for review"
 msgstr "İncelemeye yeniden aç"
 
-#: main/admin.py:377
+#: main/admin.py:400
 msgid "Export selected applications as CSV"
 msgstr "Seçili başvuruları CSV olarak dışa aktar"
 
-#: main/admin.py:462 main/models/applications.py:76
+#: main/admin.py:485 main/models/applications.py:76
 #: main/models/competitions.py:175 main/templates/jury/api_keys.html:75
 #: main/templates/jury/dashboard.html:32
 #: main/templates/main/application_list.html:65
 msgid "Status"
 msgstr "Durum"
 
-#: main/admin.py:465 main/models/competitions.py:21
+#: main/admin.py:488 main/models/competitions.py:21
 #: main/models/competitions.py:62 main/models/competitions.py:357
 #: main/templates/jury/api_keys.html:88
 msgid "Active"
 msgstr "Etkin"
 
-#: main/admin.py:466 main/templates/jury/api_keys.html:89
+#: main/admin.py:489 main/templates/jury/api_keys.html:89
 msgid "Expired"
 msgstr "Süresi doldu"
 
-#: main/admin.py:467 main/templates/jury/api_keys.html:90
+#: main/admin.py:490 main/templates/jury/api_keys.html:90
 msgid "Revoked"
 msgstr "İptal edildi"
 
-#: main/admin.py:470
+#: main/admin.py:493
 msgid "Revoke selected API keys"
 msgstr "Seçili API anahtarlarını iptal et"
 
-#: main/admin.py:484
+#: main/admin.py:507
 #, python-format
 msgid "%(count)s API key(s) revoked."
 msgstr "%(count)s API anahtarı iptal edildi."
 
-#: main/admin.py:525
+#: main/admin.py:548
 msgid "General"
 msgstr "Genel"
 
-#: main/admin.py:536 main/templates/jury/application_list.html:21
+#: main/admin.py:559 main/templates/jury/application_list.html:21
 #: main/templates/jury/dashboard.html:39
 #: main/templates/main/application_list.html:122
 #: main/templates/main/home.html:32
 msgid "Application period"
 msgstr "Başvuru dönemi"
 
-#: main/admin.py:546
+#: main/admin.py:569
 msgid "Home page"
 msgstr "Ana sayfa"
 
-#: main/admin.py:558
+#: main/admin.py:581
 msgid "Meta"
 msgstr "Meta"
 
@@ -332,8 +332,10 @@ msgid "Closes at"
 msgstr "Kapanış"
 
 #: main/forms.py:138
-msgid "Optional. Leave empty to use the global application deadline, if configured."
-msgstr "İsteğe bağlı. Genel başvuru bitiş tarihi tanımlıysa boş bırakabilirsiniz."
+msgid ""
+"Optional. Leave empty to use the global application deadline, if configured."
+msgstr ""
+"İsteğe bağlı. Genel başvuru bitiş tarihi tanımlıysa boş bırakabilirsiniz."
 
 #: main/forms.py:189
 msgid "Choices must be unique."
@@ -379,11 +381,11 @@ msgstr "Doktora"
 msgid "User"
 msgstr "Kullanıcı"
 
-#: main/models/accounts.py:45 main/templates/main/profile.html:57
+#: main/models/accounts.py:45 main/templates/main/profile.html:67
 msgid "Phone"
 msgstr "Telefon"
 
-#: main/models/accounts.py:46 main/templates/main/profile.html:63
+#: main/models/accounts.py:46 main/templates/main/profile.html:73
 msgid "City"
 msgstr "Şehir"
 
@@ -391,7 +393,7 @@ msgstr "Şehir"
 msgid "Institution"
 msgstr "Kurum"
 
-#: main/models/accounts.py:52 main/templates/main/profile.html:73
+#: main/models/accounts.py:52 main/templates/main/profile.html:83
 msgid "Education level"
 msgstr "Eğitim seviyesi"
 
@@ -487,7 +489,8 @@ msgstr "Değerlendirildi"
 msgid "Public ID"
 msgstr "Genel kimlik"
 
-#: main/models/applications.py:39 main/templates/main/application_form.html:141
+#: main/models/applications.py:39
+#: main/templates/main/application_form.html:141
 msgid "Code"
 msgstr "Kod"
 
@@ -659,7 +662,8 @@ msgstr "Denetim kaydı"
 msgid "Audit events"
 msgstr "Denetim kayıtları"
 
-#: main/models/competitions.py:26 main/templates/main/application_form.html:138
+#: main/models/competitions.py:26
+#: main/templates/main/application_form.html:138
 msgid "Competition year"
 msgstr "Yarışma yılı"
 
@@ -772,16 +776,23 @@ msgid "Submission limit"
 msgstr "Başvuru limiti"
 
 #: main/models/competitions.py:192
-msgid "How many applications one applicant may submit for this form. 0 means unlimited."
-msgstr "Bir kullanıcının bu forma kaç başvuru yapabileceği. 0 sınırsız demektir."
+msgid ""
+"How many applications one applicant may submit for this form. 0 means "
+"unlimited."
+msgstr ""
+"Bir kullanıcının bu forma kaç başvuru yapabileceği. 0 sınırsız demektir."
 
 #: main/models/competitions.py:200
 msgid "Attachment profile"
 msgstr "Ek dosya profili"
 
 #: main/models/competitions.py:202
-msgid "Controls accepted attachment formats and limits. Use the WebP/WebM profile for bug/suggestion forms."
-msgstr "Kabul edilen ek dosya biçimlerini ve sınırlarını belirler. Hata/öneri formları için WebP/WebM profilini kullanın."
+msgid ""
+"Controls accepted attachment formats and limits. Use the WebP/WebM profile "
+"for bug/suggestion forms."
+msgstr ""
+"Kabul edilen ek dosya biçimlerini ve sınırlarını belirler. Hata/öneri "
+"formları için WebP/WebM profilini kullanın."
 
 #: main/models/competitions.py:213
 msgid "Form definition"
@@ -876,8 +887,10 @@ msgid "Placeholder"
 msgstr "Yer tutucu"
 
 #: main/models/competitions.py:324
-msgid "Hint shown inside empty text fields. Leave blank to use a default hint."
-msgstr "Boş metin alanlarında gösterilen ipucu. Varsayılan ipucu için boş bırakın."
+msgid ""
+"Hint shown inside empty text fields. Leave blank to use a default hint."
+msgstr ""
+"Boş metin alanlarında gösterilen ipucu. Varsayılan ipucu için boş bırakın."
 
 #: main/models/competitions.py:332
 msgid "Minimum length"
@@ -1066,34 +1079,34 @@ msgstr "Site ayarları çevirileri"
 msgid "Jury accounts cannot apply."
 msgstr "Jüri hesapları başvuru yapamaz."
 
-#: main/services/applications.py:30 main/tests.py:2907 main/tests.py:2918
-#: main/tests.py:3465 main/views.py:121 main/views.py:134
+#: main/services/applications.py:30 main/tests.py:2971 main/tests.py:2982
+#: main/tests.py:3529 main/views.py:130 main/views.py:143
 msgid "This form is not accepting applications."
 msgstr "Bu form şu anda başvuru kabul etmiyor."
 
 #: main/services/applications.py:33 main/services/applications.py:50
-#: main/tests.py:1372 main/tests.py:1387 main/tests.py:1726 main/views.py:118
-#: main/views.py:140
+#: main/tests.py:1410 main/tests.py:1425 main/tests.py:1764 main/views.py:127
+#: main/views.py:149
 msgid "You have reached the application limit for this form."
 msgstr "Bu form için başvuru limitinize ulaştınız."
 
 #: main/services/applications.py:167 main/services/applications.py:242
-#: main/templates/main/application_form.html:19 main/tests.py:1344
-#: main/tests.py:1506
+#: main/templates/main/application_form.html:19 main/tests.py:1382
+#: main/tests.py:1544
 msgid "At least one attachment is required for this form."
 msgstr "Bu form için en az bir ek dosya yükleyin."
 
-#: main/services/applications.py:184 main/tests.py:2494 main/tests.py:2496
-#: main/tests.py:2929
+#: main/services/applications.py:184 main/tests.py:2558 main/tests.py:2560
+#: main/tests.py:2993
 msgid "Jury accounts cannot submit applications."
 msgstr "Jüri hesapları başvuru gönderemez."
 
-#: main/services/applications.py:189 main/tests.py:1422 main/tests.py:1424
-#: main/views.py:275 main/views.py:294
+#: main/services/applications.py:189 main/tests.py:1460 main/tests.py:1462
+#: main/views.py:284 main/views.py:303
 msgid "This application can no longer be edited."
 msgstr "Bu başvuru artık düzenlenemez."
 
-#: main/services/applications.py:195 main/tests.py:1337
+#: main/services/applications.py:195 main/tests.py:1375
 msgid "Complete your profile before submitting."
 msgstr "Başvuruyu göndermeden önce profil bilgilerinizi tamamlayın."
 
@@ -1101,7 +1114,7 @@ msgstr "Başvuruyu göndermeden önce profil bilgilerinizi tamamlayın."
 msgid "This field is required."
 msgstr "Bu alan zorunludur."
 
-#: main/services/applications.py:239 main/tests.py:1354
+#: main/services/applications.py:239 main/tests.py:1392
 msgid "This form does not accept attachments."
 msgstr "Bu form ek dosya kabul etmiyor."
 
@@ -1129,15 +1142,21 @@ msgstr ""
 
 #: main/services/attachments.py:92
 #, python-format
-msgid "WebP image up to %(image)s MB, WebM video up to %(video)s MB. Max %(videos)s videos, %(files)s files and %(total)s MB total."
-msgstr "En fazla %(image)s MB WebP görsel, %(video)s MB WebM video. En fazla %(videos)s video, %(files)s dosya ve toplam %(total)s MB."
+msgid ""
+"WebP image up to %(image)s MB, WebM video up to %(video)s MB. Max %(videos)s"
+" videos, %(files)s files and %(total)s MB total."
+msgstr ""
+"En fazla %(image)s MB WebP görsel, %(video)s MB WebM video. En fazla "
+"%(videos)s video, %(files)s dosya ve toplam %(total)s MB."
 
 #: main/services/attachments.py:102
 #, python-format
 msgid "JPG or PNG · max %(image)s MB per file · max %(total)s MB total"
-msgstr "JPG veya PNG · dosya başına en fazla %(image)s MB · toplam en fazla %(total)s MB"
+msgstr ""
+"JPG veya PNG · dosya başına en fazla %(image)s MB · toplam en fazla "
+"%(total)s MB"
 
-#: main/services/attachments.py:190 main/tests.py:1487
+#: main/services/attachments.py:190 main/tests.py:1525
 #, python-format
 msgid "At most %(limit)s files can be uploaded per application."
 msgstr "Başvuru başına en fazla %(limit)s dosya yüklenebilir."
@@ -1147,16 +1166,16 @@ msgstr "Başvuru başına en fazla %(limit)s dosya yüklenebilir."
 msgid "Total attachment size must be %(limit)s MB or smaller."
 msgstr "Ek dosyaların toplam boyutu en fazla %(limit)s MB olabilir."
 
-#: main/services/attachments.py:202 main/tests.py:1482
+#: main/services/attachments.py:202 main/tests.py:1520
 msgid "Total attachment size must be 10 MB or smaller."
 msgstr "Ek dosyaların toplam boyutu en fazla 10 MB olabilir."
 
-#: main/services/attachments.py:212 main/tests.py:3785 main/tests.py:3803
+#: main/services/attachments.py:212 main/tests.py:3849 main/tests.py:3867
 #, python-format
 msgid "At most %(limit)s videos can be uploaded per application."
 msgstr "Başvuru başına en fazla %(limit)s video yüklenebilir."
 
-#: main/services/attachments.py:227 main/tests.py:3840
+#: main/services/attachments.py:227 main/tests.py:3904
 msgid "This form does not accept video attachments."
 msgstr "Bu form video ek dosyası kabul etmiyor."
 
@@ -1170,25 +1189,25 @@ msgstr "Her video en fazla %(limit)s MB olabilir."
 msgid "Each image must be %(limit)s MB or smaller."
 msgstr "Her görsel en fazla %(limit)s MB olabilir."
 
-#: main/services/attachments.py:250 main/tests.py:1477
+#: main/services/attachments.py:250 main/tests.py:1515
 msgid "Each file must be 2 MB or smaller."
 msgstr "Her dosya en fazla 2 MB olabilir."
 
-#: main/services/attachments.py:300 main/tests.py:3752 main/tests.py:3769
-#: main/tests.py:3779
+#: main/services/attachments.py:300 main/tests.py:3816 main/tests.py:3833
+#: main/tests.py:3843
 msgid "Upload a WebM video."
 msgstr "WebM biçiminde bir video yükleyin."
 
-#: main/services/attachments.py:338 main/tests.py:3719 main/tests.py:3758
+#: main/services/attachments.py:338 main/tests.py:3783 main/tests.py:3822
 msgid "Upload a WebP image."
 msgstr "WebP biçiminde bir görsel yükleyin."
 
 #: main/services/attachments.py:340 main/tests.py:341 main/tests.py:356
-#: main/tests.py:1470 main/validators.py:62 main/validators.py:67
+#: main/tests.py:1508 main/validators.py:62 main/validators.py:67
 msgid "Upload a JPG or PNG image."
 msgstr "JPG veya PNG biçiminde bir görsel yükleyin."
 
-#: main/services/attachments.py:353 main/tests.py:3831
+#: main/services/attachments.py:353 main/tests.py:3895
 msgid "The image dimensions are too large."
 msgstr "Görsel boyutları çok büyük."
 
@@ -1198,7 +1217,8 @@ msgstr "Değerlendirmeyi göndermeden önce bir puan girin."
 
 #: main/services/reviews.py:70
 msgid "Reviews can only be edited while the form is in review."
-msgstr "Değerlendirmeler yalnızca form inceleme aşamasındayken düzenlenebilir."
+msgstr ""
+"Değerlendirmeler yalnızca form inceleme aşamasındayken düzenlenebilir."
 
 #: main/services/reviews.py:80 main/services/reviews.py:82
 msgid "Enter a whole number between 0 and 100."
@@ -1223,8 +1243,11 @@ msgid "API keys"
 msgstr "API anahtarları"
 
 #: main/templates/jury/api_keys.html:7
-msgid "Revoke this API key? Applications using it will lose access immediately."
-msgstr "Bu API anahtarı iptal edilsin mi? Kullanan uygulamaların erişimi hemen kesilir."
+msgid ""
+"Revoke this API key? Applications using it will lose access immediately."
+msgstr ""
+"Bu API anahtarı iptal edilsin mi? Kullanan uygulamaların erişimi hemen "
+"kesilir."
 
 #: main/templates/jury/api_keys.html:8
 msgid "Try it with curl:"
@@ -1253,8 +1276,12 @@ msgid "Jury area"
 msgstr "Jüri alanı"
 
 #: main/templates/jury/api_keys.html:19
-msgid "Create personal keys for the jury API. Each key expires automatically and can be revoked at any time."
-msgstr "Jüri API'si için kişisel anahtarlar oluşturun. Her anahtar otomatik olarak sona erer ve istediğiniz zaman iptal edilebilir."
+msgid ""
+"Create personal keys for the jury API. Each key expires automatically and "
+"can be revoked at any time."
+msgstr ""
+"Jüri API'si için kişisel anahtarlar oluşturun. Her anahtar otomatik olarak "
+"sona erer ve istediğiniz zaman iptal edilebilir."
 
 #: main/templates/jury/api_keys.html:21
 msgid "Back to jury panel"
@@ -1266,7 +1293,8 @@ msgstr "Yeni API anahtarınız"
 
 #: main/templates/jury/api_keys.html:28
 msgid "Copy this key now. For security reasons it will not be shown again."
-msgstr "Bu anahtarı şimdi kopyalayın. Güvenlik nedeniyle tekrar gösterilmeyecektir."
+msgstr ""
+"Bu anahtarı şimdi kopyalayın. Güvenlik nedeniyle tekrar gösterilmeyecektir."
 
 #: main/templates/jury/api_keys.html:31
 msgid "Copy"
@@ -1331,7 +1359,9 @@ msgstr "Kimlik bilgileri gizli"
 
 #: main/templates/jury/application_detail.html:28
 msgid "Applicant identity is hidden from jury review for this form."
-msgstr "Bu formda başvuru sahibinin kimlik bilgileri jüri değerlendirmesinden gizlenmiştir."
+msgstr ""
+"Bu formda başvuru sahibinin kimlik bilgileri jüri değerlendirmesinden "
+"gizlenmiştir."
 
 #: main/templates/jury/application_detail.html:34
 msgid "Application content"
@@ -1367,12 +1397,20 @@ msgid "Score and note"
 msgstr "Puan ve not"
 
 #: main/templates/jury/application_detail.html:79
-msgid "Your evaluation has been submitted. You can update it while the form remains in review."
-msgstr "Değerlendirmeniz gönderildi. Form incelemede kaldığı sürece puanınızı güncelleyebilirsiniz."
+msgid ""
+"Your evaluation has been submitted. You can update it while the form remains"
+" in review."
+msgstr ""
+"Değerlendirmeniz gönderildi. Form incelemede kaldığı sürece puanınızı "
+"güncelleyebilirsiniz."
 
 #: main/templates/jury/application_detail.html:81
-msgid "Submit your score and note. You can update them while the form remains in review."
-msgstr "Puanınızı ve notunuzu gönderin. Form incelemede kaldığı sürece bunları güncelleyebilirsiniz."
+msgid ""
+"Submit your score and note. You can update them while the form remains in "
+"review."
+msgstr ""
+"Puanınızı ve notunuzu gönderin. Form incelemede kaldığı sürece bunları "
+"güncelleyebilirsiniz."
 
 #: main/templates/jury/application_detail.html:90
 msgid "Evaluation note"
@@ -1526,15 +1564,19 @@ msgstr "Bu ölçütlere uygun başvuru bulunamadı"
 
 #: main/templates/jury/application_list.html:100
 msgid "You can change the filters or check again later."
-msgstr "Filtreleri değiştirebilir veya daha sonra yeniden kontrol edebilirsiniz."
+msgstr ""
+"Filtreleri değiştirebilir veya daha sonra yeniden kontrol edebilirsiniz."
 
 #: main/templates/jury/dashboard.html:11
 msgid "Evaluation panel"
 msgstr "Değerlendirme paneli"
 
 #: main/templates/jury/dashboard.html:12
-msgid "Review applications submitted to competition forms and save your evaluation."
-msgstr "Yarışma formlarına gelen başvuruları inceleyin ve değerlendirmenizi kaydedin."
+msgid ""
+"Review applications submitted to competition forms and save your evaluation."
+msgstr ""
+"Yarışma formlarına gelen başvuruları inceleyin ve değerlendirmenizi "
+"kaydedin."
 
 #: main/templates/jury/dashboard.html:23
 msgid "applications"
@@ -1561,7 +1603,8 @@ msgid "No forms to review yet"
 msgstr "Henüz değerlendirilecek form yok"
 
 #: main/templates/jury/dashboard.html:54
-msgid "Forms linked to active competition years and categories are listed here."
+msgid ""
+"Forms linked to active competition years and categories are listed here."
 msgstr "Aktif yarışma yılı ve kategorilere bağlı formlar burada listelenir."
 
 #: main/templates/main/_attachment_gallery.html:2
@@ -1610,7 +1653,7 @@ msgstr "Temizle"
 
 #: main/templates/main/_dynamic_field.html:5
 #: main/templates/main/_dynamic_field.html:25
-#: main/templates/main/profile.html:78
+#: main/templates/main/profile.html:88
 msgid "optional"
 msgstr "isteğe bağlı"
 
@@ -1710,7 +1753,7 @@ msgstr "en az bir dosya zorunlu"
 msgid "files left"
 msgstr "dosya hakkı"
 
-#: main/templates/main/application_form.html:68 main/tests.py:4052
+#: main/templates/main/application_form.html:68 main/tests.py:4116
 msgid "videos left"
 msgstr "video hakkı"
 
@@ -1749,7 +1792,7 @@ msgid "Cancel"
 msgstr "İptal"
 
 #: main/templates/main/application_form.html:127
-#: main/templates/main/profile.html:87
+#: main/templates/main/profile.html:97
 msgid "Save changes"
 msgstr "Değişiklikleri kaydet"
 
@@ -1789,8 +1832,11 @@ msgid "Account area"
 msgstr "Hesap alanı"
 
 #: main/templates/main/application_list.html:12
-msgid "Follow your applications and create new ones from the open forms below."
-msgstr "Başvurularınızı takip edin ve aşağıdaki açık formlardan yeni başvuru oluşturun."
+msgid ""
+"Follow your applications and create new ones from the open forms below."
+msgstr ""
+"Başvurularınızı takip edin ve aşağıdaki açık formlardan yeni başvuru "
+"oluşturun."
 
 #: main/templates/main/application_list.html:15
 msgid "Continue application"
@@ -1835,7 +1881,7 @@ msgstr "Başvuruya kapalı"
 msgid "Apply"
 msgstr "Başvur"
 
-#: main/templates/main/application_list.html:106 main/tests.py:1771
+#: main/templates/main/application_list.html:106 main/tests.py:1809
 msgid "Limit reached"
 msgstr "Limite ulaşıldı"
 
@@ -1862,12 +1908,12 @@ msgid "Edit"
 msgstr "Düzenle"
 
 #: main/templates/main/application_list.html:138
-#: main/templates/main/profile.html:41
+#: main/templates/main/profile.html:50
 msgid "Profile complete"
 msgstr "Profil tamamlandı"
 
 #: main/templates/main/application_list.html:138
-#: main/templates/main/profile.html:41
+#: main/templates/main/profile.html:50
 msgid "Missing information"
 msgstr "Bilgiler eksik"
 
@@ -1892,7 +1938,7 @@ msgstr "İçeriğe geç"
 msgid "Home"
 msgstr "Ana sayfa"
 
-#: main/templates/main/base.html:66 main/templates/main/base.html:109
+#: main/templates/main/base.html:67 main/templates/main/base.html:110
 #: main/templates/main/profile.html:4 main/templates/main/profile.html:11
 msgid "My profile"
 msgstr "Profilim"
@@ -1948,8 +1994,11 @@ msgid "Form preview"
 msgstr "Form önizlemesi"
 
 #: main/templates/main/form_preview.html:16
-msgid "This page is a preview of the form definition; submitted answers are not stored."
-msgstr "Bu sayfa form tanımının önizlemesidir; gönderilen yanıtlar kaydedilmez."
+msgid ""
+"This page is a preview of the form definition; submitted answers are not "
+"stored."
+msgstr ""
+"Bu sayfa form tanımının önizlemesidir; gönderilen yanıtlar kaydedilmez."
 
 #: main/templates/main/form_preview.html:26
 msgid "No fields have been defined for this form yet."
@@ -1960,8 +2009,11 @@ msgid "Pardus Bug Finding and Development Competition"
 msgstr "Pardus Hata Yakalama ve Geliştirme Yarışması"
 
 #: main/templates/main/home.html:8
-msgid "Submit your bug reports and development work as a competition application."
-msgstr "Hata bildirimlerinizi ve geliştirme çalışmalarınızı yarışma başvurusu olarak iletin."
+msgid ""
+"Submit your bug reports and development work as a competition application."
+msgstr ""
+"Hata bildirimlerinizi ve geliştirme çalışmalarınızı yarışma başvurusu olarak"
+" iletin."
 
 #: main/templates/main/home.html:47
 msgid "Application categories"
@@ -1971,39 +2023,63 @@ msgstr "Başvuru kategorileri"
 msgid "No categories are published yet."
 msgstr "Henüz yayımlanmış kategori yok."
 
-#: main/templates/main/profile.html:12
-msgid "Keep your contact and education information up to date. Required fields are marked with an asterisk."
-msgstr "İletişim ve eğitim bilgilerinizi güncel tutun. Yıldızla işaretli alanlar zorunludur."
+#: main/templates/main/profile.html:13
+#| msgid ""
+#| "Keep your contact and education information up to date. Required fields are "
+#| "marked with an asterisk."
+msgid ""
+"Keep your contact information up to date. All fields are optional for jury "
+"accounts."
+msgstr ""
+"İletişim bilgilerinizi güncel tutun. Jüri hesaplarında tüm alanlar isteğe "
+"bağlıdır."
 
-#: main/templates/main/profile.html:18
+#: main/templates/main/profile.html:15
+msgid ""
+"Keep your contact and education information up to date. Required fields are "
+"marked with an asterisk."
+msgstr ""
+"İletişim ve eğitim bilgilerinizi güncel tutun. Yıldızla işaretli alanlar "
+"zorunludur."
+
+#: main/templates/main/profile.html:22 main/tests.py:2493
+msgid ""
+"This information is optional for jury accounts. You can fill it in at any "
+"time."
+msgstr ""
+"Bu bilgiler jüri hesapları için isteğe bağlıdır. Dilediğiniz zaman "
+"doldurabilirsiniz."
+
+#: main/templates/main/profile.html:26
 msgid "Complete the required fields below to continue using the site."
-msgstr "Siteyi kullanmaya devam etmek için aşağıdaki zorunlu alanları doldurun."
+msgstr ""
+"Siteyi kullanmaya devam etmek için aşağıdaki zorunlu alanları doldurun."
 
-#: main/templates/main/profile.html:28 main/templates/main/profile.html:78
+#: main/templates/main/profile.html:36 main/templates/main/profile.html:88
 msgid "Profile photo"
 msgstr "Profil fotoğrafı"
 
-#: main/templates/main/profile.html:40
+#: main/templates/main/profile.html:49
 msgid "Profile completeness"
 msgstr "Profil tamamlanma durumu"
 
-#: main/templates/main/profile.html:52
+#: main/templates/main/profile.html:62
 msgid "Profile details"
 msgstr "Profil detayları"
 
-#: main/templates/main/profile.html:60
+#: main/templates/main/profile.html:70
 msgid "Example: +90 555 111 22 33"
 msgstr "Örnek: +90 555 111 22 33"
 
-#: main/templates/main/profile.html:68
+#: main/templates/main/profile.html:78
 msgid "School / institution"
 msgstr "Okul / kurum"
 
-#: main/templates/main/profile.html:81
+#: main/templates/main/profile.html:91
 msgid "JPG or PNG · max 1 MB"
 msgstr "JPG veya PNG · en fazla 1 MB"
 
-#: main/templates/main/profile.html:86
+#: main/templates/main/profile.html:96
 msgid "Information is stored in the profile record linked to your account."
 msgstr "Bilgiler hesabınıza bağlı profil kaydında saklanır."
 
@@ -2024,8 +2100,11 @@ msgid "Use your competition account to continue."
 msgstr "Devam etmek için yarışma hesabınızı kullanın."
 
 #: main/templates/registration/login.html:17
-msgid "The username or password is incorrect. Check your information and try again."
-msgstr "Kullanıcı adı veya parola hatalı. Bilgilerinizi kontrol edip yeniden deneyin."
+msgid ""
+"The username or password is incorrect. Check your information and try again."
+msgstr ""
+"Kullanıcı adı veya parola hatalı. Bilgilerinizi kontrol edip yeniden "
+"deneyin."
 
 #: main/templates/registration/login.html:22
 msgid "Username"
@@ -2044,10 +2123,12 @@ msgid "Sign in with Keycloak"
 msgstr "Keycloak ile giriş yap"
 
 #: main/templates/registration/login.html:34
-msgid "If you have trouble signing in, contact the competition coordination team."
-msgstr "Giriş sorunu yaşıyorsanız yarışma koordinasyon ekibiyle iletişime geçin."
+msgid ""
+"If you have trouble signing in, contact the competition coordination team."
+msgstr ""
+"Giriş sorunu yaşıyorsanız yarışma koordinasyon ekibiyle iletişime geçin."
 
-#: main/tests.py:2514 main/views.py:568
+#: main/tests.py:2578 main/views.py:577
 msgid "Hidden applicant"
 msgstr "Gizli başvuru sahibi"
 
@@ -2056,55 +2137,59 @@ msgid "Remove spaces from the beginning and end of the title."
 msgstr "Başlığın başındaki ve sonundaki boşlukları kaldırın."
 
 #: main/validators.py:44
-msgid "Use only Turkish/Latin letters, digits, spaces and basic punctuation. Ambiguous or special characters are not allowed."
-msgstr "Yalnızca Türkçe/Latin harfleri, rakamlar, boşluk ve temel noktalama işaretleri kullanın. Belirsiz veya özel karakterlere izin verilmez."
+msgid ""
+"Use only Turkish/Latin letters, digits, spaces and basic punctuation. "
+"Ambiguous or special characters are not allowed."
+msgstr ""
+"Yalnızca Türkçe/Latin harfleri, rakamlar, boşluk ve temel noktalama "
+"işaretleri kullanın. Belirsiz veya özel karakterlere izin verilmez."
 
 #: main/validators.py:51
 msgid "The title must contain at least one letter."
 msgstr "Başlık en az bir harf içermelidir."
 
-#: main/views.py:81
+#: main/views.py:88
 msgid "Your profile has been updated."
 msgstr "Profiliniz güncellendi."
 
-#: main/views.py:175
+#: main/views.py:184
 #, python-format
 msgid "Your application has been received. Application code: %(code)s"
 msgstr "Başvurunuz alındı. Başvuru kodunuz: %(code)s"
 
-#: main/views.py:322
+#: main/views.py:331
 msgid "Your application has been updated."
 msgstr "Başvurunuz güncellendi."
 
-#: main/views.py:353
+#: main/views.py:362
 msgid "Application deleted."
 msgstr "Başvuru silindi."
 
-#: main/views.py:363
+#: main/views.py:372
 msgid "Choose a file to upload."
 msgstr "Yüklenecek bir dosya seçin."
 
-#: main/views.py:374
+#: main/views.py:383
 msgid "File uploaded."
 msgstr "Dosya yüklendi."
 
-#: main/views.py:392
+#: main/views.py:401
 msgid "File deleted."
 msgstr "Dosya silindi."
 
-#: main/views.py:617
+#: main/views.py:626
 msgid "Review submitted."
 msgstr "Değerlendirme gönderildi."
 
-#: main/views.py:630
+#: main/views.py:639
 msgid "No more applications in this queue."
 msgstr "Bu kuyrukta başka başvuru yok."
 
-#: main/views.py:710
+#: main/views.py:719
 msgid "API key revoked."
 msgstr "API anahtarı iptal edildi."
 
-#: main/views.py:723
+#: main/views.py:732
 msgid "This field is hidden from jury review."
 msgstr "Bu alan jüri değerlendirmesinde gizlenmiştir."
 

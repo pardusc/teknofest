@@ -5,6 +5,7 @@ import secrets
 from django.conf import settings
 from django.contrib import messages
 from django.contrib.admin.views.decorators import staff_member_required
+from django.contrib.auth.mixins import LoginRequiredMixin
 from django.core.cache import cache
 from django.core.exceptions import SuspiciousFileOperation, ValidationError
 from django.http import (
@@ -63,7 +64,7 @@ def home(request):
     )
 
 
-class ProfileView(ApplicantOnlyMixin, UpdateView):
+class ProfileView(LoginRequiredMixin, UpdateView):
     model = Profile
     form_class = ProfileForm
     template_name = "main/profile.html"
@@ -76,16 +77,24 @@ class ProfileView(ApplicantOnlyMixin, UpdateView):
         self._profile_was_complete = profile.is_complete
         return profile
 
+    def get_form_kwargs(self):
+        kwargs = super().get_form_kwargs()
+        # Jury members may keep the profile empty; it is an info page for them.
+        kwargs["require_fields"] = not is_jury(self.request.user)
+        return kwargs
+
     def form_valid(self, form):
         response = super().form_valid(form)
         messages.success(self.request, _("Your profile has been updated."))
         if not self._profile_was_complete and self.object.is_complete:
+            if is_jury(self.request.user):
+                return redirect("main:jury_dashboard")
             # First-time setup is done; send the applicant to their applications.
             return redirect("main:application_list")
         return response
 
 
-class ProfileUpdateView(ApplicantOnlyMixin, RedirectView):
+class ProfileUpdateView(LoginRequiredMixin, RedirectView):
     pattern_name = "main:profile"
     permanent = False
 

@@ -2467,14 +2467,12 @@ class JuryTests(MediaTestCase):
         self.assertEqual(updated.score, 70)
         self.assertEqual(updated.completed_at, completed_at)
 
-    def test_jury_cannot_use_applicant_or_profile_routes(self):
+    def test_jury_cannot_use_applicant_routes(self):
         urls = (
             reverse("main:form_list"),
             reverse("main:form_detail", args=[self.form.pk]),
             reverse("main:application_list"),
             reverse("main:application_detail", args=[self.application.public_id]),
-            reverse("main:profile"),
-            reverse("main:profile"),
         )
 
         for url in urls:
@@ -2484,6 +2482,34 @@ class JuryTests(MediaTestCase):
                     reverse("main:jury_dashboard"),
                 )
 
+    def test_jury_can_view_own_profile(self):
+        response = self.client.get(reverse("main:profile"))
+
+        self.assertEqual(response.status_code, 200)
+        self.assertContains(response, self.jury.username)
+        self.assertContains(
+            response,
+            _(
+                "This information is optional for jury accounts. "
+                "You can fill it in at any time."
+            ),
+        )
+
+    def test_jury_profile_fields_are_optional(self):
+        response = self.client.post(reverse("main:profile"), {})
+
+        self.assertRedirects(response, reverse("main:profile"))
+        profile = Profile.objects.get(user=self.jury)
+        self.assertFalse(profile.is_complete)
+
+    def test_jury_nav_shows_profile_link(self):
+        response = self.client.get(reverse("main:jury_dashboard"))
+
+        self.assertContains(
+            response,
+            f'href="{reverse("main:profile")}"',
+        )
+
     def test_jury_cannot_start_application(self):
         response = self.client.post(
             reverse("main:application_start", args=[self.form.pk])
@@ -2492,13 +2518,12 @@ class JuryTests(MediaTestCase):
         self.assertRedirects(response, reverse("main:jury_dashboard"))
         self.assertFalse(Application.objects.filter(applicant=self.jury).exists())
 
-    def test_admin_cannot_use_applicant_or_profile_routes(self):
+    def test_admin_cannot_use_applicant_routes(self):
         self.client.force_login(self.admin)
 
         for url in (
             reverse("main:form_list"),
             reverse("main:application_list"),
-            reverse("main:profile"),
         ):
             with self.subTest(url=url):
                 self.assertRedirects(
