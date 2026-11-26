@@ -17,12 +17,12 @@ From the repository root:
 podman volume create keycloak-data
 podman pull quay.io/keycloak/keycloak:26.8.2
 
-cp teknofest/.env.example teknofest/.env
-# Set a real KC_BOOTSTRAP_ADMIN_PASSWORD in teknofest/.env first.
+cp deploy/.env.example deploy/.env
+# Set a real KC_BOOTSTRAP_ADMIN_PASSWORD in deploy/.env first.
 
 podman run --name keycloak -d \
   -p 127.0.0.1:8080:8080 \
-  --env-file teknofest/.env \
+  --env-file deploy/.env \
   -v keycloak-data:/opt/keycloak/data \
   -v "$PWD/keycloak/realm-teknofest.json:/opt/keycloak/data/import/realm-teknofest.json:ro,Z" \
   quay.io/keycloak/keycloak:26.8.2 \
@@ -32,7 +32,7 @@ podman run --name keycloak -d \
 `start-dev` serves plain HTTP, which is why the realm uses
 `"sslRequired": "none"`. The container is bound to `127.0.0.1` only.
 
-`teknofest/.env` must define `KEYCLOAK_REALM`, `APP_URL` and
+`deploy/.env` must define `KEYCLOAK_REALM`, `APP_URL` and
 `OIDC_RP_CLIENT_SECRET`; Keycloak substitutes them into
 `realm-teknofest.json` during `--import-realm`. `APP_URL` is the browser-visible
 base URL of the Django app (scheme + host + port).
@@ -58,7 +58,7 @@ podman logs -f keycloak
 | Realm JWKS | <http://127.0.0.1:8080/realms/teknofest/protocol/openid-connect/certs> |
 
 Admin bootstrap credentials: `admin` plus the password in
-`teknofest/.env` (development only).
+`deploy/.env` (development only).
 
 ## Client
 
@@ -66,7 +66,7 @@ The confidential client `teknofest-web` is configured for a server-side
 authorization-code flow without PKCE:
 
 - Client ID: `teknofest-web`
-- Client secret: `${OIDC_RP_CLIENT_SECRET}` from `teknofest/.env`
+- Client secret: `${OIDC_RP_CLIENT_SECRET}` from `deploy/.env`
 - Redirect URI: `${APP_URL}/accounts/oidc/callback/`
 - Post-logout redirect: `${APP_URL}/*`
 - Group membership is exposed in the `groups` claim (short names, e.g. `jury`,
@@ -74,7 +74,7 @@ authorization-code flow without PKCE:
 
 ## Django
 
-Django loads `teknofest/.env` at startup through `python-dotenv`
+Django loads `deploy/.env` at startup through `python-dotenv`
 (`override=False`, so real environment variables always win). The same file
 holds the Keycloak admin password for the container:
 

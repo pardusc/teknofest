@@ -18,9 +18,12 @@ from dotenv import load_dotenv
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
 
-# Local development settings live in teknofest/.env (git-ignored). Real
-# environment variables always take precedence.
-load_dotenv(BASE_DIR / '.env', override=False)
+# Local settings live in deploy/.env (git-ignored); DJANGO_ENV_FILE can
+# point elsewhere. Real environment variables always take precedence.
+load_dotenv(
+    os.environ.get('DJANGO_ENV_FILE', BASE_DIR.parent / 'deploy' / '.env'),
+    override=False,
+)
 
 
 # Quick-start development settings - unsuitable for production
@@ -98,6 +101,7 @@ AUTHENTICATION_BACKENDS = [
 
 MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',
+    'whitenoise.middleware.WhiteNoiseMiddleware',
     'django.contrib.sessions.middleware.SessionMiddleware',
     'main.middleware.DefaultLocaleMiddleware',
     'django.middleware.common.CommonMiddleware',
@@ -155,7 +159,9 @@ REST_FRAMEWORK = {
 DATABASES = {
     'default': {
         'ENGINE': 'django.db.backends.sqlite3',
-        'NAME': BASE_DIR / 'db.sqlite3',
+        # Containers point this at a mounted volume, for example
+        # DJANGO_DB_PATH=/data/db.sqlite3.
+        'NAME': os.environ.get('DJANGO_DB_PATH', BASE_DIR / 'db.sqlite3'),
     }
 }
 
@@ -207,9 +213,40 @@ USE_TZ = True
 
 STATIC_URL = 'static/'
 
+# Collectstatic target; WhiteNoise serves the collected files in production.
+STATIC_ROOT = BASE_DIR / 'staticfiles'
+
+STORAGES = {
+    'default': {
+        'BACKEND': 'django.core.files.storage.FileSystemStorage',
+    },
+    'staticfiles': {
+        'BACKEND': 'whitenoise.storage.CompressedStaticFilesStorage',
+    },
+}
+
 # Media files (applicant uploads)
 MEDIA_URL = '/media/'
 MEDIA_ROOT = BASE_DIR / 'media'
+
+
+# Reverse proxy / HTTPS
+# https://docs.djangoproject.com/en/6.1/ref/settings/#csrf-trusted-origins
+
+CSRF_TRUSTED_ORIGINS = [
+    origin.strip()
+    for origin in os.environ.get('DJANGO_CSRF_TRUSTED_ORIGINS', '').split(',')
+    if origin.strip()
+]
+
+# Set DJANGO_SECURE_PROXY_SSL=1 when a reverse proxy terminates TLS.
+if os.environ.get('DJANGO_SECURE_PROXY_SSL', '0') == '1':
+    SECURE_PROXY_SSL_HEADER = ('HTTP_X_FORWARDED_PROTO', 'https')
+
+# Set DJANGO_SECURE_COOKIES=1 when the public site is served over HTTPS.
+if os.environ.get('DJANGO_SECURE_COOKIES', '0') == '1':
+    SESSION_COOKIE_SECURE = True
+    CSRF_COOKIE_SECURE = True
 
 
 # Email
@@ -217,6 +254,9 @@ MEDIA_ROOT = BASE_DIR / 'media'
 
 MAILERS = {
     'default': {
-        'BACKEND': 'django.core.mail.backends.console.EmailBackend',
+        'BACKEND': os.environ.get(
+            'DJANGO_EMAIL_BACKEND',
+            'django.core.mail.backends.console.EmailBackend',
+        ),
     },
 }

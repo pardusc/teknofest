@@ -1,0 +1,21 @@
+# Docker only reads .dockerignore from the build-context root,
+# which is the repository root (see deploy/Dockerfile).
+.git
+.github
+.gitignore
+.venv
+venv
+__pycache__
+*.py[cod]
+*.egg-info
+
+# Local configuration and data must never enter the image.
+.env
+deploy/.env
+db.sqlite3
+media
+staticfiles
+
+# Not needed by the application image.
+keycloak
+docs

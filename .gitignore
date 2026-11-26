@@ -23,4 +23,4 @@ staticfiles/
 pardus-teknofest.md
 
 # Keycloak local credentials
-teknofest/.env
+deploy/.env

@@ -56,7 +56,7 @@ Roles come from two different places:
 Run everything from the repository root with the virtualenv active.
 
 1. **Start Keycloak.** Follow [keycloak/README.md](../keycloak/README.md):
-   copy `teknofest/.env.example` to `teknofest/.env`, set the admin
+   copy `deploy/.env.example` to `deploy/.env`, set the admin
    password, and start the container with
    `quay.io/keycloak/keycloak:26.8.2 start-dev --import-realm` on
    `127.0.0.1:8080`. Wait until the realm import appears in
@@ -71,7 +71,7 @@ Run everything from the repository root with the virtualenv active.
    ```
 
 3. **Configure the app environment.** `teknofest/teknofest/settings.py` loads
-   `teknofest/.env` through `python-dotenv`, so no shell exports are needed.
+   `deploy/.env` through `python-dotenv`, so no shell exports are needed.
    The file (copied in step 1) already carries `OIDC_OP_ISSUER`,
    `OIDC_RP_CLIENT_ID` and `OIDC_RP_CLIENT_SECRET`; real environment variables
    still take precedence when present.
@@ -263,7 +263,7 @@ Keycloak state is touched by the command.
 - **Use a real client secret.** Generate a new secret for `teknofest-web`, store
   it in a secret manager, inject `OIDC_RP_CLIENT_SECRET` from the environment,
   and rotate it by updating Keycloak and the app together. Never reuse the
-  development value from `teknofest/.env`.
+  development value from `deploy/.env`.
 - **Secure cookies and proxy headers.** Behind a TLS-terminating proxy, Django
   only knows the request was HTTPS if you tell it:
 
@@ -389,7 +389,7 @@ the Django log), not as a new account.
 - [ ] Keycloak runs with `start`, a real database, HTTPS and its public hostname
       configured; `start-dev` and the imported dev realm stay out of production.
 - [ ] The production client uses a freshly generated secret from a secret
-      manager; `teknofest/.env` is never committed or deployed.
+      manager; `deploy/.env` is never committed or deployed.
 - [ ] `OIDC_OP_ISSUER` is the exact HTTPS issuer, and the client's redirect and
       post-logout URIs are exact HTTPS URLs (no wildcards for callbacks).
 - [ ] `DJANGO_DEBUG=0`, a real `DJANGO_SECRET_KEY`, correct
