@@ -7,13 +7,13 @@
 <div class="container site-main">
   <nav class="breadcrumbs" aria-label="{% translate 'Breadcrumb' %}">
     <a href="{% url 'main:jury_dashboard' %}">{% translate "Jury panel" %}</a>
-    <a href="{% url 'main:jury_application_list' form_definition.pk %}">{{ form_definition.title }}</a>
+    <a href="{% url 'main:jury_application_list' form_definition.pk %}">{{ form_definition.category.display_name }}</a>
     <span>{{ application.title }}</span>
   </nav>
 
   <div class="page-header">
     <div>
-      <span class="eyebrow">{{ application.year.year }} · {{ application.category.display_name }} · {{ form_definition.title }}</span>
+      <span class="eyebrow">{{ application.year.year }} · {{ application.category.display_name }}</span>
       <h1>{{ application.title }}</h1>
       <p class="d-flex flex-wrap align-items-center gap-2">
         <span class="chip {% if application.status == 'evaluated' %}chip-success{% else %}chip-accent{% endif %}">{{ application.status_label }}</span>

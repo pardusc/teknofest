@@ -1,20 +1,20 @@
 {% extends "main/base.html" %}
 {% load i18n %}
 
-{% block title %}{{ form_definition.title }} · {% translate "Jury evaluation" %}{% endblock %}
+{% block title %}{{ form_definition.category.display_name }} · {% translate "Jury evaluation" %}{% endblock %}
 
 {% block content %}
 {% translate "Application" as application_label %}
 <div class="container site-main">
   <nav class="breadcrumbs" aria-label="{% translate 'Breadcrumb' %}">
     <a href="{% url 'main:jury_dashboard' %}">{% translate "Jury panel" %}</a>
-    <span>{{ form_definition.title }}</span>
+    <span>{{ form_definition.category.display_name }}</span>
   </nav>
 
   <div class="page-header">
     <div>
-      <span class="eyebrow">{{ form_definition.year.year }} · {{ form_definition.category.display_name }}</span>
-      <h1>{{ form_definition.title }}</h1>
+      <span class="eyebrow">{{ form_definition.year.year }}</span>
+      <h1>{{ form_definition.category.display_name }}</h1>
       <p>{% translate "Review applications and save your own evaluation." %}</p>
     </div>
     <span class="chip {% if form_definition.status == 'in_review' %}chip-success{% elif form_definition.status == 'open' %}chip-accent{% else %}chip-neutral{% endif %}">

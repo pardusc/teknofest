@@ -33,7 +33,7 @@
           <tbody>
             {% for form in forms %}
               <tr>
-                <td><a class="row-link" href="{% url 'main:jury_application_list' form.pk %}"><span class="row-title">{{ form.title }}</span><span class="row-meta">{{ form.year.year }} · {{ form.category.display_name }}</span></a></td>
+                <td><a class="row-link" href="{% url 'main:jury_application_list' form.pk %}"><span class="row-title">{{ form.category.display_name }}</span><span class="row-meta">{{ form.year.year }}</span></a></td>
                 <td>
                   {% if form.status == 'in_review' %}<span class="chip chip-success">{% translate "Review open" %}</span>
                   {% elif form.status == 'open' %}<span class="chip chip-accent">{% translate "Application period" %}</span>
