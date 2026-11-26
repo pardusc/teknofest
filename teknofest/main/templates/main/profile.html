@@ -70,9 +70,21 @@
               <div class="form-text">{% translate "Example: +90 555 111 22 33" %}</div>
             </div>
             <div class="md:col-6">
-              <label class="form-label" for="{{ form.city.id_for_label }}">{% translate "City" %}{% if not is_jury_member %}<span class="required">*</span>{% endif %}</label>
-              {{ form.city }}
-              {% if form.city.errors %}<div class="invalid-feedback">{{ form.city.errors|join:", " }}</div>{% endif %}
+              <label class="form-label" for="{{ form.country.id_for_label }}">{% translate "Country" %}{% if not is_jury_member %}<span class="required">*</span>{% endif %}</label>
+              {{ form.country }}
+              {% if form.country.errors %}<div class="invalid-feedback">{{ form.country.errors|join:", " }}</div>{% endif %}
+            </div>
+            <div class="md:col-6">
+              <div id="city-select-wrap" {% if not city_options %}hidden{% endif %}>
+                <label class="form-label" for="{{ form.city_select.id_for_label }}">{% translate "City" %}{% if city_options or not is_jury_member %}<span class="required">*</span>{% endif %}</label>
+                {{ form.city_select }}
+                {% if form.city_select.errors %}<div class="invalid-feedback">{{ form.city_select.errors|join:", " }}</div>{% endif %}
+              </div>
+              <div id="city-text-wrap" {% if city_options %}hidden{% endif %}>
+                <label class="form-label" for="{{ form.city.id_for_label }}">{% translate "City" %}{% if not is_jury_member %}<span class="required">*</span>{% endif %}</label>
+                {{ form.city }}
+                {% if form.city.errors %}<div class="invalid-feedback">{{ form.city.errors|join:", " }}</div>{% endif %}
+              </div>
             </div>
             <div class="md:col-6">
               <label class="form-label" for="{{ form.institution.id_for_label }}">{% translate "School / institution" %}{% if not is_jury_member %}<span class="required">*</span>{% endif %}</label>
@@ -97,7 +109,39 @@
           <button class="btn-solid" type="submit">{% translate "Save changes" %}</button>
         </div>
       </form>
+      {{ city_lists|json_script:"city-lists" }}
     </div>
   </div>
 </div>
+<script>
+  (() => {
+    const data = JSON.parse(document.getElementById("city-lists").textContent);
+    const country = document.getElementById("id_country");
+    const selectWrap = document.getElementById("city-select-wrap");
+    const textWrap = document.getElementById("city-text-wrap");
+    const select = document.getElementById("id_city_select");
+    const text = document.getElementById("id_city");
+    if (!country || !selectWrap || !textWrap || !select || !text) return;
+    const sync = () => {
+      const cities = data[country.value] || [];
+      const hasList = cities.length > 0;
+      selectWrap.hidden = !hasList;
+      textWrap.hidden = hasList;
+      select.disabled = !hasList;
+      text.disabled = hasList;
+      if (!hasList) return;
+      const current = select.value;
+      select.innerHTML = '<option value="">---------</option>';
+      cities.forEach((name) => {
+        const option = document.createElement("option");
+        option.value = name;
+        option.textContent = name;
+        select.appendChild(option);
+      });
+      if (cities.includes(current)) select.value = current;
+    };
+    country.addEventListener("change", sync);
+    sync();
+  })();
+</script>
 {% endblock %}

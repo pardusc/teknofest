@@ -43,6 +43,11 @@ class Profile(models.Model):
         verbose_name=_("User"),
     )
     phone = models.CharField(max_length=20, blank=True, verbose_name=_("Phone"))
+    country = models.CharField(
+        max_length=8,
+        blank=True,
+        verbose_name=_("Country"),
+    )
     city = models.CharField(max_length=64, blank=True, verbose_name=_("City"))
     institution = models.CharField(max_length=255, blank=True, verbose_name=_("Institution"))
     education_level = models.CharField(

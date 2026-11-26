@@ -213,6 +213,7 @@ class ProfileTests(MediaTestCase):
     def valid_data(self, **overrides):
         data = {
             "phone": "+90 555 111 22 33",
+            "country": "DE",
             "city": "Ankara",
             "institution": "Pardus University",
             "education_level": Profile.EducationLevel.BACHELOR,
@@ -314,6 +315,82 @@ class ProfileTests(MediaTestCase):
 
         self.assertRedirects(response, reverse("main:profile"))
         self.assertEqual(Profile.objects.get(user=self.user).city, "İzmir")
+
+    def test_turkiye_requires_a_city_from_the_list(self):
+        response = self.client.post(
+            reverse("main:profile"),
+            self.valid_data(country="TR", city="Paris"),
+        )
+
+        self.assertEqual(response.status_code, 200)
+        self.assertFormError(
+            response.context["form"],
+            "city_select",
+            _("This field is required."),
+        )
+
+    def test_country_is_required_for_applicants(self):
+        data = self.valid_data()
+        data.pop("country")
+
+        response = self.client.post(reverse("main:profile"), data)
+
+        self.assertEqual(response.status_code, 200)
+        self.assertFormError(
+            response.context["form"],
+            "country",
+            _("This field is required."),
+        )
+
+    def test_turkiye_city_is_saved(self):
+        data = self.valid_data(country="TR")
+        data["city_select"] = "Ankara"
+        response = self.client.post(reverse("main:profile"), data)
+
+        self.assertRedirects(response, reverse("main:application_list"))
+        profile = Profile.objects.get(user=self.user)
+        self.assertEqual(profile.country, "TR")
+        self.assertEqual(profile.city, "Ankara")
+
+    def test_northern_cyprus_cities_are_supported(self):
+        data = self.valid_data(country="TRNC")
+        data["city_select"] = "Girne"
+        response = self.client.post(reverse("main:profile"), data)
+
+        self.assertRedirects(response, reverse("main:application_list"))
+        profile = Profile.objects.get(user=self.user)
+        self.assertEqual(profile.country, "TRNC")
+        self.assertEqual(profile.city, "Girne")
+
+    def test_northern_cyprus_rejects_other_cities(self):
+        data = self.valid_data(country="TRNC")
+        data["city_select"] = "Ankara"
+        response = self.client.post(reverse("main:profile"), data)
+
+        self.assertEqual(response.status_code, 200)
+        self.assertIn("city_select", response.context["form"].errors)
+
+    def test_other_countries_accept_free_text_cities(self):
+        response = self.client.post(
+            reverse("main:profile"),
+            self.valid_data(country="DE", city="Berlin"),
+        )
+
+        self.assertRedirects(response, reverse("main:application_list"))
+        profile = Profile.objects.get(user=self.user)
+        self.assertEqual(profile.country, "DE")
+        self.assertEqual(profile.city, "Berlin")
+
+    def test_profile_page_lists_northern_cyprus(self):
+        response = self.client.get(reverse("main:profile"))
+
+        self.assertContains(response, "Kuzey Kıbrıs Türk Cumhuriyeti")
+        form = response.context["form"]
+        choices = [code for code, _label in form.fields["country"].choices]
+        self.assertEqual(choices[:2], ["TR", "TRNC"])
+        self.assertEqual(form["country"].value(), "TR")
+        self.assertContains(response, 'name="city_select"')
+        self.assertContains(response, '<option value="Ankara">Ankara</option>')
 
     def test_photo_is_optional(self):
         response = self.client.post(reverse("main:profile"), self.valid_data())
@@ -2509,6 +2586,22 @@ class JuryTests(MediaTestCase):
             response,
             f'href="{reverse("main:profile")}"',
         )
+
+    def test_jury_requires_a_city_when_a_country_list_applies(self):
+        response = self.client.post(
+            reverse("main:profile"),
+            {
+                "phone": "",
+                "country": "TR",
+                "city": "",
+                "city_select": "",
+                "institution": "",
+                "education_level": "",
+            },
+        )
+
+        self.assertEqual(response.status_code, 200)
+        self.assertIn("city_select", response.context["form"].errors)
 
     def test_jury_cannot_start_application(self):
         response = self.client.post(

@@ -6,6 +6,7 @@ from django.contrib.admin.widgets import AdminSplitDateTime
 from django.core.exceptions import ValidationError
 from django.utils.translation import gettext_lazy as _
 
+from .geo import TR, city_options, country_choices
 from .models import FormDefinition, FormField, JuryAPIKey, Profile
 from .validators import validate_image_upload
 
@@ -23,14 +24,35 @@ def _validate_profile_photo(photo):
 
 
 class ProfileForm(forms.ModelForm):
+    country = forms.ChoiceField(
+        required=False,
+        label=_("Country"),
+        widget=forms.Select(attrs={"class": "form-control"}),
+    )
+    city_select = forms.ChoiceField(
+        required=False,
+        label=_("City"),
+        widget=forms.Select(attrs={"class": "form-control"}),
+    )
+
     class Meta:
         model = Profile
-        fields = ("phone", "city", "institution", "education_level", "photo")
+        fields = (
+            "phone",
+            "country",
+            "city",
+            "institution",
+            "education_level",
+            "photo",
+        )
         widgets = {
             "phone": forms.TextInput(
                 attrs={"class": "form-control", "placeholder": "+90 5xx xxx xx xx"}
             ),
-            "city": forms.TextInput(attrs={"class": "form-control", "placeholder": _("e.g. Ankara")}),
+            "city": forms.TextInput(
+                attrs={"class": "form-control", "placeholder": _("e.g. Ankara")}
+            ),
+            "city_select": forms.Select(attrs={"class": "form-control"}),
             "institution": forms.TextInput(
                 attrs={"class": "form-control", "placeholder": _("e.g. Gazi University")}
             ),
@@ -45,8 +67,37 @@ class ProfileForm(forms.ModelForm):
 
     def __init__(self, *args, require_fields=True, **kwargs):
         super().__init__(*args, **kwargs)
+        self.require_fields = require_fields
+        self.fields["country"].choices = country_choices()
+        if not self.is_bound and not self.initial.get("country"):
+            self.initial["country"] = TR
+        country = (
+            self.data.get("country") if self.is_bound else self.initial.get("country")
+        ) or ""
+        self.fields["city_select"].choices = [
+            ("", "---------"),
+            *[(city, city) for city in city_options(country)],
+        ]
         for field in Profile.REQUIRED_FIELDS:
-            self.fields[field].required = require_fields
+            if field != "city":
+                self.fields[field].required = require_fields
+        self.fields["country"].required = require_fields
+        self.fields["city"].required = False
+        self.fields["city_select"].required = False
+
+    def clean(self):
+        cleaned = super().clean()
+        country = cleaned.get("country") or ""
+        if city_options(country):
+            city = (cleaned.get("city_select") or "").strip()
+            if not city:
+                self.add_error("city_select", _("This field is required."))
+        else:
+            city = (cleaned.get("city") or "").strip()
+            if not city and self.require_fields:
+                self.add_error("city", _("This field is required."))
+        cleaned["city"] = city
+        return cleaned
 
     def clean_phone(self):
         phone = self.cleaned_data["phone"].strip()
@@ -63,9 +114,15 @@ class ProfileForm(forms.ModelForm):
 
 
 class ProfileAdminForm(forms.ModelForm):
+    country = forms.ChoiceField(required=False, label=_("Country"))
+
     class Meta:
         model = Profile
         fields = "__all__"
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.fields["country"].choices = country_choices()
 
     def clean_photo(self):
         photo = self.cleaned_data.get("photo")

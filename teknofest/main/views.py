@@ -27,6 +27,7 @@ from django.views.generic import DetailView, ListView, RedirectView, UpdateView
 
 from .dynamic_forms import build_form
 from .forms import JuryAPIKeyForm, ProfileForm
+from .geo import CITIES_BY_COUNTRY, city_options
 from .models import (
     Application,
     Attachment,
@@ -82,6 +83,13 @@ class ProfileView(LoginRequiredMixin, UpdateView):
         # Jury members may keep the profile empty; it is an info page for them.
         kwargs["require_fields"] = not is_jury(self.request.user)
         return kwargs
+
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        country = context["form"]["country"].value() or ""
+        context["city_options"] = city_options(country)
+        context["city_lists"] = CITIES_BY_COUNTRY
+        return context
 
     def form_valid(self, form):
         response = super().form_valid(form)
