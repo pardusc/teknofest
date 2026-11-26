@@ -74,10 +74,13 @@ class ProfileForm(forms.ModelForm):
         country = (
             self.data.get("country") if self.is_bound else self.initial.get("country")
         ) or ""
+        cities = city_options(country)
         self.fields["city_select"].choices = [
             ("", "---------"),
-            *[(city, city) for city in city_options(country)],
+            *[(city, city) for city in cities],
         ]
+        if not self.is_bound and self.instance.city in cities:
+            self.initial["city_select"] = self.instance.city
         for field in Profile.REQUIRED_FIELDS:
             if field != "city":
                 self.fields[field].required = require_fields

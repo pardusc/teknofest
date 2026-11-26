@@ -352,6 +352,15 @@ class ProfileTests(MediaTestCase):
         self.assertEqual(profile.country, "TR")
         self.assertEqual(profile.city, "Ankara")
 
+    def test_saved_city_is_selected_in_the_list(self):
+        data = self.valid_data(country="TR")
+        data["city_select"] = "İzmir"
+        self.client.post(reverse("main:profile"), data)
+
+        response = self.client.get(reverse("main:profile"))
+
+        self.assertEqual(response.context["form"]["city_select"].value(), "İzmir")
+
     def test_northern_cyprus_cities_are_supported(self):
         data = self.valid_data(country="TRNC")
         data["city_select"] = "Girne"
