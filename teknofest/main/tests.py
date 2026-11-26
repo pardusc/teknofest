@@ -1914,6 +1914,40 @@ class ApplicationViewTests(MediaTestCase):
             "A bug report",
         )
 
+    def test_past_applications_are_listed_by_year(self):
+        old_year = CompetitionYear.objects.create(year=2025)
+        old_form = FormDefinition.objects.create(
+            year=old_year,
+            category=self.bug,
+            title="Eski form",
+            status=FormDefinition.Status.CLOSED,
+        )
+        old_application = Application.objects.create(
+            applicant=self.user,
+            form=old_form,
+            year=old_year,
+            category=self.bug,
+            title="Eski başvuru",
+            code="OLD-2025-00001",
+        )
+        current_application = self.make_application()
+
+        response = self.client.get(reverse("main:application_list"))
+
+        self.assertContains(response, _("Past applications"))
+        self.assertContains(response, "Eski başvuru")
+        self.assertEqual(
+            [application.pk for application in response.context["current_applications"]],
+            [current_application.pk],
+        )
+        self.assertEqual(
+            [
+                (year, [application.pk for application in applications])
+                for year, applications in response.context["past_applications"]
+            ],
+            [(2025, [old_application.pk])],
+        )
+
     def test_applicant_pages_do_not_expose_internal_status(self):
         application = self.make_application()
 

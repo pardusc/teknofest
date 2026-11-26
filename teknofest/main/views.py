@@ -242,10 +242,29 @@ class ApplicationListView(ApplicantOnlyMixin, ListView):
                     "can_apply": form.accepts_submission_from(self.request.user),
                 }
             )
+        current_applications = [
+            application
+            for application in applications
+            if application.year.year == settings.current_year
+        ]
+        past_by_year = {}
+        for application in applications:
+            if application.year.year != settings.current_year:
+                past_by_year.setdefault(application.year.year, []).append(
+                    application
+                )
+        past_applications = [
+            (year, past_by_year[year]) for year in sorted(past_by_year, reverse=True)
+        ]
         context.update(
             {
                 "profile": profile,
-                "continue_application": applications[0] if applications else None,
+                "current_year": settings.current_year,
+                "current_applications": current_applications,
+                "past_applications": past_applications,
+                "continue_application": (
+                    current_applications[0] if current_applications else None
+                ),
                 "form_rows": form_rows,
                 "open_form_count": sum(
                     1 for form in current_forms if form.is_accepting_submissions
